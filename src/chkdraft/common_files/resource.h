@@ -3,7 +3,7 @@
 // Used by C:\misc\source\Chkdraft\res\resource.rc
 //
 #define IDR_MAIN_MENU                   101
-#define IDR_TRIG_MENU                   102
+#define IDR_TEXT_TRIG_MENU              102
 #define IDI_PROGRAM_ICON                105
 #define IDB_SAVEAS                      108
 #define IDD_DIALOG_NEW                  111
