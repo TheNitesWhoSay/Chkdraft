@@ -4483,7 +4483,7 @@ bool Scenario::resizeIsom(int32_t xTileOffset, int32_t yTileOffset, size_t oldMa
                 Chk::IsomRect::Point rectCoords = Chk::IsomDiamond{x, y}.getRectangleCoords(i);
                 if ( isInBounds(rectCoords) &&
                     (rectCoords.x < innerArea.left || rectCoords.x >= innerArea.right || // Quadrant is outside the inner area
-                        rectCoords.y < innerArea.top || rectCoords.y < innerArea.bottom) )
+                        rectCoords.y < innerArea.top || rectCoords.y >= innerArea.bottom) )
                 {
                     fullyInside = false;
                     break;
