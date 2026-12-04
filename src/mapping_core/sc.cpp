@@ -1921,6 +1921,9 @@ void Sc::Terrain::Tiles::loadIsom(size_t tilesetIndex)
 
     for ( size_t i=0; i<tileGroups.size(); i+=2 )
     {
+        if ( tileGroups[i].terrainType == 1 ) // Doodad entry
+            continue; // Doodads do not participate in ISOM-tile lookup and should be excluded from hashToTileGroup
+
         const auto & groupLinks = tileGroups[i].links;
         uint32_t left = uint32_t(groupLinks.left);
         uint32_t top = uint32_t(groupLinks.top);
@@ -1928,7 +1931,7 @@ void Sc::Terrain::Tiles::loadIsom(size_t tilesetIndex)
         uint32_t bottom = uint32_t(groupLinks.bottom);
 
         uint32_t tileGroupHash = (((left << 6 | top) << 6 | right) << 6 | bottom) << 6;
-        if ( left >= 48 || top >= 48 || right >= 48 || bottom >= 48 )
+        if ( groupLinks.hasHardLink() ) // Tile group maps to one of the shapes
             tileGroupHash |= tileGroups[i].terrainType;
 
         auto existing = hashToTileGroup.find(tileGroupHash);
