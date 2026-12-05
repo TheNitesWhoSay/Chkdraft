@@ -2932,6 +2932,10 @@ namespace Sc {
             Link right = Link::None;
             Link bottom = Link::None;
 
+            constexpr bool hasHardLink() const { // A CV5 entry which has at least one hard link maps to a shape and includes the terrain type in its hash
+                return left > Link::SoftLinks || top > Link::SoftLinks || right > Link::SoftLinks || bottom > Link::SoftLinks;
+            }
+
             constexpr bool hasNoHardLinks() const { // A CV5 entry that has no hard links does not participate in the creation of the isomLink table
                 return left <= Link::SoftLinks && top <= Link::SoftLinks && right <= Link::SoftLinks && bottom <= Link::SoftLinks;
             }

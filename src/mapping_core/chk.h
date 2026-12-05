@@ -272,6 +272,8 @@ namespace Chk {
                     if ( shapeLinks.terrainType != 0 && edgeLink > Sc::Isom::Link::SoftLinks )
                         lastTerrainType = shapeLinks.terrainType;
                 }
+                else
+                    hash <<= 6;
             }
             return hash | lastTerrainType; // 6 bits per component (left, top, right, bottom, terrainType)
         }
