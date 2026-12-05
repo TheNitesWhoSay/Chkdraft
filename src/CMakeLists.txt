@@ -16,7 +16,7 @@ include_directories(
 set(CMAKE_BUILD_PARALLEL_LEVEL)
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_CXX_STANDARD 20)
-add_compile_options(/permissive- ${ASAN})
+add_compile_options(/bigobj /permissive- ${ASAN})
 add_compile_definitions(_UNICODE UNICODE NOMINMAX CHKDRAFT)
 
 include(FetchContent)
