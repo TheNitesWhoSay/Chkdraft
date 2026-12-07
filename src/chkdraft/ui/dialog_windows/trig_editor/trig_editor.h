@@ -30,14 +30,23 @@ class TrigEditorWindow : public WinLib::ClassDialog
         void RefreshWindow();
 
     protected:
+        void refreshMenus();
+        void updateMaxStringLength();
+        void restoreDefaultIdSettings();
+        void prefixAllWithIds();
+        void onlyShowAllIds();
+        void hideAllIds();
+        void updateIdFormat();
         void CreateSubWindows(HWND hWnd);
         void DoSize();
         BOOL DlgNotify(HWND hWnd, WPARAM idFrom, NMHDR* nmhdr);
+        BOOL DlgCommand(HWND hWnd, WPARAM wParam, LPARAM lParam);
         BOOL DlgProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
     private:
         Tab currTab;
         WinLib::TabControl tabs;
+        WinLib::WindowMenu menu;
 
         TemplatesWindow templatesWindow;
         CountersWindow countersWindow;
