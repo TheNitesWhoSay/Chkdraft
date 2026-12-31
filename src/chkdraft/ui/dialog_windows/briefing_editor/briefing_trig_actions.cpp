@@ -347,6 +347,7 @@ void BriefingTrigActionsWindow::ChangeActionType(std::size_t briefingTriggerInde
                 .padding = 0,
                 .maskFlag = Chk::Action::MaskFlag::Disabled
             };
+            RefreshActionAreas();
         }
     }
     DrawSelectedAction();

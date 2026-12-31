@@ -302,6 +302,7 @@ void TrigConditionsWindow::ChangeConditionType(std::size_t triggerIndex, std::si
                 .flags = Chk::Condition::getDefaultFlags(conditionType),
                 .maskFlag = Chk::Condition::MaskFlag::Disabled
             };
+            RefreshConditionAreas();
         }
     }
     DrawSelectedCondition();

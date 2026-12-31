@@ -382,6 +382,7 @@ void TrigActionsWindow::ChangeActionType(std::size_t triggerIndex, std::size_t a
                 .padding = 0,
                 .maskFlag = Chk::Action::MaskFlag::Disabled
             };
+            RefreshActionAreas();
         }
     }
     DrawSelectedAction();
