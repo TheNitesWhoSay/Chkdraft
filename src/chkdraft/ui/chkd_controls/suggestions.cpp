@@ -236,6 +236,7 @@ void Suggestions::Show(Type suggestionType, std::function<std::string(std::uint3
     this->currentStringDecorator = stringDecorator;
     SetItems();
     ShowWindow(getHandle(), SW_SHOWNA);
+    SetWindowPos(getHandle(), HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE|SWP_NOSIZE|SWP_NOACTIVATE);
     isShown = true;
 }
 
